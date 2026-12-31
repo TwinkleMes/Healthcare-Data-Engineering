@@ -1,0 +1,104 @@
+import os, zipfile, pandas as pd, numpy as np
+
+raw_dir = 'extracted_dataset/Healthcare_Synthetic_Dataset/raw'
+if not os.path.exists(raw_dir):
+    for f in os.listdir('.'):
+        if f.endswith('.zip'):
+            with zipfile.ZipFile(f, 'r') as z:
+                z.extractall('extracted_dataset')
+            break
+
+KEYS = {
+    "department_master.csv": "department_id",
+    "patient_master.csv": "patient_id",
+    "appointments.csv": "appointment_id",
+    "visits.csv": "visit_id",
+    "lab_orders.csv": "lab_order_id",
+    "prescriptions.csv": "prescription_id",
+    "pharmacy_dispensing.csv": "dispense_id",
+    "bills.csv": "bill_id",
+    "payments.csv": "payment_id",
+    "admissions_discharge.csv": "admission_id",
+}
+
+dfs = {}
+rows = []
+for fn, pk in KEYS.items():
+    p = os.path.join(raw_dir, fn)
+    df = pd.read_csv(p)
+    dfs[fn] = df
+    total_cells = df.size
+    null_cells = int(df.isna().sum().sum())
+    null_pct = (null_cells / total_cells * 100) if total_cells else 0.0
+    exact_dups = int(df.duplicated().sum())
+    distinct_pk = int(df[pk].nunique(dropna=True))
+    null_pk = int(df[pk].isna().sum())
+    rows.append({
+        "file": fn,
+        "rows": len(df),
+        "cols": len(df.columns),
+        "null_pct": round(null_pct, 2),
+        "exact_dups": exact_dups,
+        "distinct_pk": distinct_pk,
+        "null_pk": null_pk,
+    })
+
+prof = pd.DataFrame(rows)
+print(prof.to_string(index=False))
+
+# Detailed anomalies
+print("\n--- ANOMALIES ---")
+pat = dfs["patient_master.csv"]
+print("patient_master gender_code value counts:", pat["gender_code"].value_counts(dropna=False).to_dict())
+pat_grp = pat.groupby("patient_id", dropna=False).agg(
+    n_rows=("patient_id", "size"),
+    n_phones=("phone_token", "nunique"),
+    n_dobs=("dob", "nunique"),
+    n_names=("name_token", "nunique"),
+)
+print("patient_id with >1 row:", int((pat_grp["n_rows"] > 1).sum()))
+print("patient_id collisions (phone/dob/name >1):", int(((pat_grp["n_phones"] > 1) | (pat_grp["n_dobs"] > 1) | (pat_grp["n_names"] > 1)).sum()))
+
+appts = dfs["appointments.csv"]
+print("appointments status counts:", appts["status"].value_counts(dropna=False).to_dict())
+valid_pats = set(pat["patient_id"].dropna())
+valid_depts = set(dfs["department_master.csv"]["department_id"].dropna())
+print("appointments unknown patient_id:", int((~appts["patient_id"].isin(valid_pats)).sum()))
+print("appointments unknown department_id:", int((~appts["department_id"].isin(valid_depts)).sum()))
+
+visits = dfs["visits.csv"]
+cs = pd.to_datetime(visits["consultation_start"], errors="coerce")
+ce = pd.to_datetime(visits["consultation_end"], errors="coerce")
+print("visits invalid chronology (end < start):", int((ce < cs).sum()))
+valid_appts = set(appts["appointment_id"].dropna())
+print("visits unmatched appointment_id:", int((~visits["appointment_id"].isin(valid_appts)).sum()))
+
+labs = dfs["lab_orders.csv"]
+lo = pd.to_datetime(labs["ordered_at"], errors="coerce")
+lr = pd.to_datetime(labs["result_ready_at"], errors="coerce")
+print("lab_orders result_ready < ordered:", int((lr < lo).sum()))
+valid_visits = set(visits["visit_id"].dropna())
+print("lab_orders unmatched visit_id:", int((~labs["visit_id"].isin(valid_visits)).sum()))
+
+rx = dfs["prescriptions.csv"]
+disp = dfs["pharmacy_dispensing.csv"]
+print("dispensing <= 0 qty:", int((disp["dispensed_quantity"] <= 0).sum()))
+valid_rx = set(rx["prescription_id"].dropna())
+print("dispensing unmatched prescription_id:", int((~disp["prescription_id"].isin(valid_rx)).sum()))
+
+bills = dfs["bills.csv"]
+print("bills net_amount < 0:", int((bills["net_amount"] < 0).sum()))
+calc_net = bills["consultation_charge"] + bills["lab_charge"] + bills["pharmacy_charge"] - bills["discount"]
+print("bills net_amount mismatch vs formula:", int((bills["net_amount"] != calc_net).sum()))
+
+pays = dfs["payments.csv"]
+print("payments amount <= 0:", int((pays["amount"] <= 0).sum()))
+valid_bills = set(bills["bill_id"].dropna())
+print("payments orphan bill_id:", int((~pays["bill_id"].isin(valid_bills)).sum()))
+print("payments duplicate transaction_reference:", int(pays.duplicated(subset=["transaction_reference"]).sum()))
+
+adm = dfs["admissions_discharge.csv"]
+ad = pd.to_datetime(adm["admitted_at"], errors="coerce")
+dc = pd.to_datetime(adm["discharged_at"], errors="coerce")
+print("admissions discharged < admitted:", int((dc < ad).sum()))
+print("admissions null discharged_at:", int(adm["discharged_at"].isna().sum()))
