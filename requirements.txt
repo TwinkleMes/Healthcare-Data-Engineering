@@ -1,0 +1,25 @@
+
+# Python Core Libraries
+pandas
+numpy
+
+# Database Connectivity
+mysql-connector-python
+SQLAlchemy
+
+# Data Processing
+python-dateutil
+
+# Logging and Configuration
+python-dotenv
+
+# Data Validation
+great-expectations
+
+# Reporting and Visualization
+matplotlib
+seaborn
+openpyxl
+
+# Dashboard Support
+plotly
