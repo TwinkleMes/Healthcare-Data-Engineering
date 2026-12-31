@@ -8,6 +8,40 @@ The project uses multiple healthcare datasets, performs data profiling and clean
 
 The main objective is to transform raw healthcare data into reliable, structured, and analysis-ready information.
 
+
+Team Members & Responsibilities
+
+Member
+
+Name
+
+Responsibility
+
+Member 1
+
+Trisha
+
+Data Profiling & Cleaning
+
+Member 2
+
+Kaviya
+
+MySQL Database & Data Warehouse
+
+Member 3
+
+Poojitha
+
+Python ETL
+
+Member 4
+
+Trisha
+
+Analytics & Dashboard
+
+
 ## Project Objectives
 
 - Understand and profile raw healthcare datasets.
