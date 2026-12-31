@@ -1,0 +1,19 @@
+member1_data_profiling_cleaning/
+├── data/
+│   ├── raw/                              # Copy of shared CSVs (read-only; never edit)
+│   ├── clean/                            # Standardized CSV outputs per dataset
+│   ├── quarantine/                       # Rejected / invalid rows + reason_code
+│   └── identity/
+│       ├── patient_crosswalk.csv           # Maps source patient_id -> canonical key
+│       └── unresolved_identity_exceptions.csv
+├── reports/
+│   ├── profiling_summary.csv             # Row counts, nulls, dupes, PK stats
+│   ├── profiling_summary.json            # Machine-readable profiling snapshot
+│   ├── batch_scorecard.json              # Clean / quarantined / unresolved counts
+│   └── data_quality_report.xlsx          # Optional consolidated workbook (if used)
+├── screenshots/
+│   └── .gitkeep                          # Terminal, profiling & output captures
+├── profiling.py                          # Source profiling & discovery
+├── identity_mapping.py                   # Crosswalk & collision detection
+├── cleaning.py                           # Standardization, FK/chronology checks & split
+└── README.md                             # Inputs, rules, run order & handoff notes[cite: 4, 5, 8, 9, 13, 14]
