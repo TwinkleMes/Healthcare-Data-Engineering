@@ -1,13 +1,15 @@
-# Abstract
+# ABSTRACT
 
-The Healthcare Operations & Patient Journey Intelligence Platform – CarePoint is designed to integrate healthcare operational datasets and transform them into meaningful analytical insights.
+The Healthcare Operations & Patient Journey Intelligence Platform – CarePoint is a healthcare data engineering and analytics project designed to integrate healthcare operational datasets and transform them into meaningful information for decision-making.
 
-The project focuses on patient journey integration, pharmacy dispensing reconciliation, billing and payment reconciliation, patient waiting-time analysis, laboratory turnaround-time analysis, and department-wise operational performance.
+The platform works with synthetic healthcare datasets covering patient registration, appointments, visits, laboratory orders, prescriptions, pharmacy dispensing, billing, payments, and admissions and discharges.
 
-The Member 4 module uses MySQL and SQL to integrate healthcare information, perform reconciliation, and generate analytical results. Power BI is used to present selected operational metrics through KPI cards and visualisations.
+The project uses Python and Pandas for data processing, MySQL for relational data storage, SQL for data integration and analytics, and Power BI for visualisation and reporting.
 
-The completed dashboard includes patient visit information, successful payment analysis, medicine dispensing metrics, department-wise appointments, revenue analysis, and prescription-wise dispensing analysis.
+The system focuses on improving the visibility of healthcare operations through patient journey integration, data quality handling, pharmacy dispensing reconciliation, billing and payment reconciliation, waiting-time analysis, laboratory turnaround-time analysis, and department-wise performance analysis.
 
-This project demonstrates how data engineering, relational database management, SQL analytics, and business intelligence can support healthcare operational reporting.
+The integrated database and analytical views provide a structured foundation for generating healthcare operational insights. Power BI presents selected information through KPI cards and charts.
 
-The project uses synthetic healthcare data and is intended for operational analytics rather than clinical decision-making.
+The project demonstrates the practical application of data engineering, database management, SQL analytics, reconciliation, and business intelligence in the healthcare domain.
+
+**Keywords:** Healthcare Analytics, Data Engineering, MySQL, Python, SQL, Pandas, Power BI, Patient Journey, Data Reconciliation.
