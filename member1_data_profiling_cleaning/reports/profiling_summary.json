@@ -1,0 +1,92 @@
+[
+  {
+    "dataset": "department_master",
+    "rows": 10,
+    "columns": 4,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 0,
+    "distinct_pk": 10,
+    "null_pk": 0
+  },
+  {
+    "dataset": "patient_master",
+    "rows": 5020,
+    "columns": 8,
+    "null_pct_avg": 0.25,
+    "exact_duplicates": 20,
+    "distinct_pk": 5000,
+    "null_pk": 0
+  },
+  {
+    "dataset": "appointments",
+    "rows": 8030,
+    "columns": 7,
+    "null_pct_avg": 0.11,
+    "exact_duplicates": 30,
+    "distinct_pk": 8000,
+    "null_pk": 0
+  },
+  {
+    "dataset": "visits",
+    "rows": 6000,
+    "columns": 8,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 0,
+    "distinct_pk": 6000,
+    "null_pk": 0
+  },
+  {
+    "dataset": "lab_orders",
+    "rows": 3500,
+    "columns": 7,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 0,
+    "distinct_pk": 3500,
+    "null_pk": 0
+  },
+  {
+    "dataset": "prescriptions",
+    "rows": 4000,
+    "columns": 6,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 0,
+    "distinct_pk": 4000,
+    "null_pk": 0
+  },
+  {
+    "dataset": "pharmacy_dispensing",
+    "rows": 3800,
+    "columns": 6,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 0,
+    "distinct_pk": 3800,
+    "null_pk": 0
+  },
+  {
+    "dataset": "bills",
+    "rows": 5000,
+    "columns": 9,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 0,
+    "distinct_pk": 5000,
+    "null_pk": 0
+  },
+  {
+    "dataset": "payments",
+    "rows": 4825,
+    "columns": 7,
+    "null_pct_avg": 0.0,
+    "exact_duplicates": 25,
+    "distinct_pk": 4800,
+    "null_pk": 0
+  },
+  {
+    "dataset": "admissions_discharge",
+    "rows": 900,
+    "columns": 7,
+    "null_pct_avg": 0.16,
+    "exact_duplicates": 0,
+    "distinct_pk": 900,
+    "null_pk": 0
+  }
+]

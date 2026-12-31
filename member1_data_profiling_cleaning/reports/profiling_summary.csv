@@ -1,0 +1,11 @@
+dataset,rows,columns,null_pct_avg,exact_duplicates,distinct_pk,null_pk
+department_master,10,4,0.0,0,10,0
+patient_master,5020,8,0.25,20,5000,0
+appointments,8030,7,0.11,30,8000,0
+visits,6000,8,0.0,0,6000,0
+lab_orders,3500,7,0.0,0,3500,0
+prescriptions,4000,6,0.0,0,4000,0
+pharmacy_dispensing,3800,6,0.0,0,3800,0
+bills,5000,9,0.0,0,5000,0
+payments,4825,7,0.0,25,4800,0
+admissions_discharge,900,7,0.16,0,900,0

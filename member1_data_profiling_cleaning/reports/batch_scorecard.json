@@ -1,0 +1,47 @@
+{
+  "patient_master": {
+    "total": 5020,
+    "clean": 5000,
+    "quarantined": 0
+  },
+  "appointments": {
+    "total": 8030,
+    "clean": 7965,
+    "quarantined": 65
+  },
+  "visits": {
+    "total": 6000,
+    "clean": 5968,
+    "quarantined": 32
+  },
+  "lab_orders": {
+    "total": 3500,
+    "clean": 3500,
+    "quarantined": 0
+  },
+  "prescriptions": {
+    "total": 4000,
+    "clean": 4000,
+    "quarantined": 0
+  },
+  "pharmacy_dispensing": {
+    "total": 3800,
+    "clean": 3552,
+    "quarantined": 248
+  },
+  "bills": {
+    "total": 5000,
+    "clean": 4985,
+    "quarantined": 15
+  },
+  "payments": {
+    "total": 4825,
+    "clean": 4772,
+    "quarantined": 53
+  },
+  "admissions_discharge": {
+    "total": 900,
+    "clean": 900,
+    "quarantined": 0
+  }
+}
