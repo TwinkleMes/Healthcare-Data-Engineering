@@ -1,0 +1,14 @@
+2026-12-31 10:19:03,460 | INFO     | ETL.Pipeline | === STARTING FULL ETL LOAD PIPELINE (VERIFICATION RUN) ===
+2026-12-31 10:19:03,483 | INFO     | ETL.Pipeline | Table `department_master`: extracted=10, cleaned=10, rejected=0 (null_pk=0, dups=0), max_watermark=N/A
+2026-12-31 10:19:03,656 | INFO     | ETL.Pipeline | Table `patient_master`: extracted=5020, cleaned=5000, rejected=20 (null_pk=0, dups=20), max_watermark=2026-12-19 19:51:47
+2026-12-31 10:19:03,805 | INFO     | ETL.Pipeline | Table `appointments`: extracted=8030, cleaned=8000, rejected=30 (null_pk=0, dups=30), max_watermark=2026-12-14 23:19:39
+2026-12-31 10:19:04,002 | INFO     | ETL.Pipeline | Table `visits`: extracted=6000, cleaned=6000, rejected=0 (null_pk=0, dups=0), max_watermark=2026-12-15 00:51:39
+2026-12-31 10:19:04,042 | INFO     | ETL.Pipeline | Table `admissions_discharge`: extracted=900, cleaned=900, rejected=0 (null_pk=0, dups=0), max_watermark=2026-12-14 11:00:36
+2026-12-31 10:19:04,140 | INFO     | ETL.Pipeline | Table `lab_orders`: extracted=3500, cleaned=3500, rejected=0 (null_pk=0, dups=0), max_watermark=2026-12-15 01:16:39
+2026-12-31 10:19:04,205 | INFO     | ETL.Pipeline | Table `prescriptions`: extracted=4000, cleaned=4000, rejected=0 (null_pk=0, dups=0), max_watermark=2026-12-14 08:32:14
+2026-12-31 10:19:04,281 | INFO     | ETL.Pipeline | Table `pharmacy_dispensing`: extracted=3800, cleaned=3800, rejected=0 (null_pk=0, dups=0), max_watermark=2026-12-14 23:10:44
+2026-12-31 10:19:04,374 | INFO     | ETL.Pipeline | Table `bills`: extracted=5000, cleaned=5000, rejected=0 (null_pk=0, dups=0), max_watermark=2026-12-14 00:00:00
+2026-12-31 10:19:04,470 | INFO     | ETL.Pipeline | Table `payments`: extracted=4825, cleaned=4800, rejected=25 (null_pk=0, dups=25), max_watermark=2026-12-14 19:58:21
+2026-12-31 10:19:04,471 | INFO     | ETL.Pipeline | === FINISHED FULL ETL LOAD PIPELINE ===
+2026-12-31 10:19:04,471 | INFO     | ETL.Pipeline | === STARTING IDEMPOTENT RERUN TEST (NO DUPLICATES EXPECTED) ===
+2026-12-31 10:19:04,471 | INFO     | ETL.Pipeline | Verified: All 10 tables matched expected row counts after primary-key deduplication and upsert.
